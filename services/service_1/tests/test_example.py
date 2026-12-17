@@ -1,8 +1,10 @@
-def test_get_example(client):
-    response = client.get('/service_1/api_1')
-    assert response.status_code == 200
+from app.views import Service1
+
+def test_get_example():
+    response = Service1.api_1()
+    assert response.msg == "Return data to requester"
     
-def test_post_example(client):
+def test_post_example():
     data = {"key": "value"}
-    response = client.post('/service_1/api_2', json=data)
-    assert response.status_code == 200
+    response = Service1.api_2(data['key'])
+    assert response.msg == "Post data with input: value"

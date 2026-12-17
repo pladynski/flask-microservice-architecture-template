@@ -12,3 +12,6 @@
 
 #ignore .pytest_cache files
 **/.pytest_cache
+
+# Graftcode Gateway binaries extracted at startup
+.graftcode/

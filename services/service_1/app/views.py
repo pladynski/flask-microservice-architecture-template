@@ -1,14 +1,20 @@
-from flask import request
+from dataclasses import dataclass
 from app import app, db
 from app.models import Service1Model
 
-@app.route('/service_1/api_1', methods=['GET'])
-def api_1():
-    # get data from database
-    return {"msg": "Return data to requester"}
 
-@app.route('/service_1/api_2', methods=['POST'])
-def api_2():
-    example_data = request.get_json()
-    value = example_data['key']
-    return {"msg": f"Post data with input: {value}"}
+@dataclass
+class Service1Response:
+    msg: str = ""
+
+
+# service_1, hosted by the Graftcode Gateway (gg) instead of Flask routes
+class Service1:
+    @staticmethod
+    def api_1() -> Service1Response:
+        # get data from database
+        return Service1Response(msg="Return data to requester")
+
+    @staticmethod
+    def api_2(key: str = "") -> Service1Response:
+        return Service1Response(msg=f"Post data with input: {key}")

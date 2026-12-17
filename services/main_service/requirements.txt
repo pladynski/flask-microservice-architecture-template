@@ -9,5 +9,6 @@ Flask-WTF==1.0.1
 SQLAlchemy==1.4.46
 WTForms==3.0.0
 pytest==7.2.1
-requests==2.28.2
 Werkzeug==2.0.0
+graft-pypi-service_1==1.0.0
+graft-pypi-service_2==1.0.0
